@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLEUR ÉDITION | دار تنسيق الزهور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #f7f5f2;
+      --ink: #111111;
+      --muted: #66635e;
+      --accent: #a45a49;
+      --line: #e5e0d8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Header - Ultra Clean */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--accent); font-style: italic; }
+
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      text-decoration: none;
+      color: var(--bg);
+      background: var(--ink);
+      padding: 9px 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    /* Hero - Editorial Poster */
+    .hero {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 64px 24px 52px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .hero-side p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-black {
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
+      padding: 12px 26px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-black:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn-line {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 12px 24px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-line:hover { background: var(--paper); }
+
+    /* Marquee Info */
+    .info-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .info-bar strong { color: var(--ink); }
+
+    /* Sections */
+    .section {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 58px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .sec-top h2 { font-size: 1.75rem; font-weight: 800; }
+    .sec-top span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Catalog - Editorial List/Grid */
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .item {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    .item-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--paper);
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .item:hover .item-img img { transform: scale(1.04); }
+
+    .item-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border: 1px solid var(--line);
+    }
+
+    .item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .item-name { font-size: 1.05rem; font-weight: 800; }
+    .item-price { font-size: 1rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .item-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; flex: 1; }
+
+    .item-btn {
+      width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .item-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Order Layout */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-row .field { margin-bottom: 0; }
+
+    label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+
+    input, select, textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #bfb9af;
+      padding: 10px 4px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+      border-radius: 0;
+    }
+    input:focus, select:focus, textarea:focus { border-bottom-color: var(--accent); }
+
+    .receipt {
+      background: var(--paper);
+      padding: 28px;
+      border: 1px solid var(--line);
+    }
+
+    .receipt h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .r-line strong { color: var(--ink); }
+
+    .r-total {
+      border-top: 1px solid var(--ink);
+      padding-top: 14px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .r-total span:last-child { color: var(--accent); }
+
+    .delivery-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer strong { color: var(--ink); font-family: 'Playfair Display', serif; letter-spacing: 1px; }
+
+    @media (max-width: 960px) {
+      .hero, .order-grid { grid-template-columns: 1fr; }
+      .catalog { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .catalog { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">FLEUR <span>Édition</span></a>
+      <nav class="nav-links">
+        <a href="#collection">الباقات</a>
+        <a href="#order">الطلب</a>
+        <a href="#footer">تواصل</a>
+      </nav>
+      <a href="#order" class="nav-cta">اطلب باقتك</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="hero-eyebrow">ÉDITION LIMITÉE — DÉTAILS ONLY</span>
+      <h1>بساطة راقية، <em>ورود</em> تترك أثراً لا يُنسى</h1>
+    </div>
+    <div class="hero-side">
+      <p>
+        تشكيلة منتقاة للطلبات الفردية والهدايا الخاصة. كل باقة تُنسّق يدوياً بعناية مع بطاقة إهداء مخصصة وتوصيل إلى 58 ولاية.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-black">تصفح التشكيلة</a>
+        <a href="#order" class="btn-line">تأكيد طلب</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-bar">
+    <span><strong>البيع:</strong> تجزئة فقط (Détails)</span>
+    <span><strong>التوصيل:</strong> Yalidine & Nord et ouest express</span>
+    <span><strong>الجزائر العاصمة (16):</strong> توصيل محلي مباشر</span>
+    <span><strong>التأكيد:</strong> مباشر عبر واتساب</span>
+  </div>
+
+  <section class="section" id="collection">
+    <div class="sec-top">
+      <div>
+        <h2>مجموعة الباقات</h2>
+        <span>اختر الباقة المناسبة لمناسبتك</span>
+      </div>
+    </div>
+    <div class="catalog" id="catalog"></div>
+  </section>
+
+  <section class="section" id="order">
+    <div class="sec-top">
+      <div>
+        <h2>استمارة الطلب</h2>
+        <span>املأ معلوماتك وسيتم حساب التوصيل والمجموع تلقائياً</span>
+      </div>
+    </div>
+
+    <form class="order-grid" id="orderForm">
+      <div>
+        <div class="form-row">
+          <div class="field">
+            <label for="custName">الاسم الكامل</label>
+            <input type="text" id="custName" required placeholder="مثال: مريم بن يوسف" />
+          </div>
+          <div class="field">
+            <label for="custPhone">رقم الهاتف</label>
+            <input type="tel" id="custPhone" required placeholder="05XX XX XX XX" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="wilayaSelect">الولاية</label>
+            <select id="wilayaSelect" required></select>
+          </div>
+          <div class="field">
+            <label for="carrierSelect">شركة التوصيل</label>
+            <select id="carrierSelect" required>
+              <option value="Nord et ouest express">Nord et ouest express</option>
+              <option value="Yalidine Express">Yalidine Express</option>
+              <option value="توصيل محلي مباشر">توصيل محلي مباشر (الجزائر العاصمة فقط)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="deliveryType">طريقة الاستلام</label>
+            <select id="deliveryType" required>
+              <option value="domicile">للمنزل (À domicile)</option>
+              <option value="stopdesk">للمكتب (Stop Desk)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qtyInput">الكمية</label>
+            <input type="number" id="qtyInput" min="1" max="20" value="1" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="productSelect">الباقة المختارة</label>
+          <select id="productSelect" required></select>
+        </div>
+
+        <div class="field">
+          <label for="notesInput">العنوان / البلدية / رسالة البطاقة</label>
+          <textarea id="notesInput" rows="2" placeholder="اكتب العنوان أو العبارة التي تريد إضافتها على البطاقة..."></textarea>
+        </div>
+      </div>
+
+      <div class="receipt">
+        <h3>ملخص الفاتورة</h3>
+        <div class="r-line"><span>الباقة:</span><strong id="sumProduct">-</strong></div>
+        <div class="r-line"><span>سعر الوحدة:</span><strong id="sumUnit">0 دج</strong></div>
+        <div class="r-line"><span>الكمية:</span><strong id="sumQty">1</strong></div>
+        <div class="r-line"><span>سعر التوصيل:</span><strong id="sumShip">0 دج</strong></div>
+        <div class="r-total"><span>المجموع</span><span id="sumTotal">0 دج</span></div>
+
+        <button type="submit" class="btn-black" style="width: 100%; margin-top: 22px;">
+          إرسال الطلب عبر واتساب
+        </button>
+
+        <div class="delivery-note">
+          التوصيل المحلي (300 دج) متاح حصرياً لولاية <strong>16 - الجزائر</strong>. لباقي الولايات يتم اعتماد أسعار Yalidine أو Nord et ouest express.
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer id="footer">
+    <strong>FLEUR ÉDITION</strong>
+    <span>جميع الحقوق محفوظة © <span id="year"></span></span>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "213552655609"; // بدّل الرقم عند التسليم
+
+    // باقات ديتاي فقط
+    const PRODUCTS = [
+      { id: "fe-01", num: "01", name: "باقة الكتان الأبيض", desc: "ورود بيضاء طبيعية الملمس بتغليف كتان كلاسيكي ناعم.", price: 3600, img: "./fe1.jpg" },
+      { id: "fe-02", num: "02", name: "بوكيه تيراكوتا دافئ", desc: "تدرجات دافئة بين الوردي الترابي والأبيض لإهداء أنيق.", price: 4200, img: "./fe2.jpg" },
+      { id: "fe-03", num: "03", name: "مسكة عروس مينيمال", desc: "تصميم خفيف وراقٍ يناسب الإطلالات العصرية والبسيطة.", price: 4500, img: "./fe3.jpg" },
+      { id: "fe-04", num: "04", name: "باقة الخطوبة 25 وردة", desc: "25 وردة مختارة بعناية مع شريط قماشي وبطاقة إهداء.", price: 4900, img: "./fe4.jpg" },
+      { id: "fe-05", num: "05", name: "بوكس الورود الصامت", desc: "تنسيق داخل بوكس ورقي سميك بلون رملي فاخر.", price: 5300, img: "./fe5.jpg" },
+      { id: "fe-06", num: "06", name: "ميني بوكيه اليومي", desc: "حجم لطيف للزيارات، التخرج، أو لمسة بسيطة في المنزل.", price: 2400, img: "./fe6.jpg" }
+    ];
+
+    const WILAYAS = [
+      "01 - أدرار","02 - الشلف","03 - الأغواط","04 - أم البواقي","05 - باتنة","06 - بجاية","07 - بسكرة","08 - بشار",
+      "09 - البليدة","10 - البويرة","11 - تمنراست","12 - تبسة","13 - تلمسان","14 - تيارت","15 - تيزي وزو","16 - الجزائر",
+      "17 - الجلفة","18 - جيجل","19 - سطيف","20 - سعيدة","21 - سكيكدة","22 - سيدي بلعباس","23 - عنابة","24 - قالمة",
+      "25 - قسنطينة","26 - المدية","27 - مستغانم","28 - المسيلة","29 - معسكر","30 - ورقلة","31 - وهران","32 - البيض",
+      "33 - إليزي","34 - برج بوعريريج","35 - بومرداس","36 - الطارف","37 - تندوف","38 - تيسمسيلت","39 - الوادي","40 - خنشلة",
+      "41 - سوق أهراس","42 - تيبازة","43 - ميلة","44 - عين الدفلى","45 - النعامة","46 - عين تموشنت","47 - غرداية","48 - غليزان",
+      "49 - تيميمون","50 - برج باجي مختار","51 - أولاد جلال","52 - بني عباس","53 - إن صالح","54 - إن قزام","55 - تقرت","56 - جانت","57 - المغير","58 - المنيعة"
+    ];
+
+    const SHIPPING = {
+      "01": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1450,stopdesk:850} },
+      "02": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "03": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "04": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "05": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "06": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "07": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:990,stopdesk:550} },
+      "08": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1200,stopdesk:650} },
+      "09": { yalidine:{domicile:590,stopdesk:450}, nord:{domicile:600,stopdesk:480} },
+      "10": { yalidine:{domicile:700,stopdesk:550}, nord:{domicile:800,stopdesk:480} },
+      "11": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1500,stopdesk:950} },
+      "12": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:880,stopdesk:550} },
+      "13": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "14": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:880,stopdesk:550} },
+      "15": { yalidine:{domicile:700,stopdesk:550}, nord:{domicile:800,stopdesk:480} },
+      "16": { yalidine:{domicile:590,stopdesk:450}, nord:{domicile:400,stopdesk:100}, local:{domicile:300,stopdesk:300} },
+      "17": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:600} },
+      "18": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:800,stopdesk:480} },
+      "19": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "20": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:880,stopdesk:550} },
+      "21": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "22": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "23": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "24": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:880,stopdesk:550} },
+      "25": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "26": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "27": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "28": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "29": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "30": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "31": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "32": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1250,stopdesk:650} },
+      "33": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1800,stopdesk:1000} },
+      "34": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "35": { yalidine:{domicile:700,stopdesk:550}, nord:{domicile:600,stopdesk:480} },
+      "36": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:880,stopdesk:550} },
+      "37": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1400,stopdesk:850} },
+      "38": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:800,stopdesk:500} },
+      "39": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "40": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:880,stopdesk:550} },
+      "41": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:880,stopdesk:550} },
+      "42": { yalidine:{domicile:700,stopdesk:550}, nord:{domicile:600,stopdesk:480} },
+      "43": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:800,stopdesk:480} },
+      "44": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "45": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1200,stopdesk:650} },
+      "46": { yalidine:{domicile:900,stopdesk:750}, nord:{domicile:800,stopdesk:480} },
+      "47": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "48": { yalidine:{domicile:800,stopdesk:650}, nord:{domicile:800,stopdesk:480} },
+      "49": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1400,stopdesk:850} },
+      "50": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:0,stopdesk:0} },
+      "51": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "52": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1200,stopdesk:850} },
+      "53": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:1400,stopdesk:1000} },
+      "54": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:0,stopdesk:0} },
+      "55": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "56": { yalidine:{domicile:1650,stopdesk:1450}, nord:{domicile:0,stopdesk:0} },
+      "57": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} },
+      "58": { yalidine:{domicile:1150,stopdesk:950}, nord:{domicile:990,stopdesk:650} }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => `${Number(n).toLocaleString("ar-DZ")} دج`;
+
+    $("catalog").innerHTML = PRODUCTS.map(p => `
+      <article class="item">
+        <div class="item-img">
+          <span class="item-num">${p.num}</span>
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+        </div>
+        <div class="item-meta">
+          <h3 class="item-name">${p.name}</h3>
+          <span class="item-price">${fmt(p.price)}</span>
+        </div>
+        <p class="item-desc">${p.desc}</p>
+        <button type="button" class="item-btn" onclick="chooseItem('${p.id}')">اختيار هذه الباقة</button>
+      </article>
+    `).join("");
+
+    $("productSelect").innerHTML = PRODUCTS.map(p =>
+      `<option value="${p.id}">${p.num} — ${p.name} (${fmt(p.price)})</option>`
+    ).join("");
+
+    $("wilayaSelect").innerHTML = WILAYAS.map(w =>
+      `<option value="${w}" ${w.startsWith("16") ? "selected" : ""}>${w}</option>`
+    ).join("");
+
+    window.chooseItem = (id) => {
+      $("productSelect").value = id;
+      calc();
+      $("order").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function getShip() {
+      const code = $("wilayaSelect").value.split("-")[0].trim();
+      const raw = $("carrierSelect").value.toLowerCase();
+      const key = raw.includes("yalidine") ? "yalidine" : raw.includes("nord") ? "nord" : "local";
+      const type = $("deliveryType").value;
+      return SHIPPING[code]?.[key]?.[type] ?? 0;
+    }
+
+    function calc() {
+      const p = PRODUCTS.find(x => x.id === $("productSelect").value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt($("qtyInput").value || "1", 10));
+      const ship = getShip();
+      $("sumProduct").textContent = p.name;
+      $("sumUnit").textContent = fmt(p.price);
+      $("sumQty").textContent = qty;
+      $("sumShip").textContent = fmt(ship);
+      $("sumTotal").textContent = fmt(p.price * qty + ship);
+    }
+
+    $("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = PRODUCTS.find(x => x.id === $("productSelect").value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt($("qtyInput").value || "1", 10));
+      const ship = getShip();
+      const delivTxt = $("deliveryType").value === "stopdesk" ? "للمكتب (Stop Desk)" : "للمنزل (À domicile)";
+      const msg = [
+        "طلب جديد — FLEUR ÉDITION",
+        `الاسم: ${$("custName").value.trim()}`,
+        `الهاتف: ${$("custPhone").value.trim()}`,
+        `الولاية: ${$("wilayaSelect").value}`,
+        `التوصيل: ${$("carrierSelect").value} — ${delivTxt} (${fmt(ship)})`,
+        `الباقة: ${p.name}`,
+        `الكمية: ${qty}`,
+        `المجموع الكلي: ${fmt(p.price * qty + ship)}`,
+        $("notesInput").value.trim() ? `العنوان / البطاقة: ${$("notesInput").value.trim()}` : ""
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    ["productSelect", "wilayaSelect", "carrierSelect", "deliveryType", "qtyInput"].forEach(id => {
+      $(id).addEventListener("change", calc);
+      $(id).addEventListener("input", calc);
+    });
+    $("year").textContent = new Date().getFullYear();
+    calc();
+  </script>
+</body>
+</html>
